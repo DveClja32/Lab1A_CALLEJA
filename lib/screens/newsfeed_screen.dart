@@ -13,6 +13,7 @@ class Post {
     required this.date,
     required this.text,
     required this.likes,
+    this.profileAsset,
     this.imageAsset,
   });
 
@@ -20,6 +21,7 @@ class Post {
   final String date;
   final String text;
   int likes;
+  final String? profileAsset;
   final String? imageAsset;
 }
 
@@ -37,6 +39,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       date: 'October 11',
       text: 'gusto ko lang aminin na bading kayo!',
       likes: 100,
+      profileAsset: 'assets/images/baby.png',
       imageAsset: null,
     ),
     Post(
@@ -44,6 +47,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       date: 'December 2',
       text: 'tapos na ako mama!',
       likes: 200,
+      profileAsset: 'assets/images/shrek.png',
       // TODO: Add an image file named post_image.png to assets/images/,
       // or change this path to your own image. If the file is missing,
       // the card shows a grey placeholder instead of crashing.
@@ -68,6 +72,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
           date: post.date,
           text: post.text,
           likes: post.likes,
+          profileAsset: post.profileAsset,
           imageAsset: post.imageAsset,
           onLike: () => _likePost(index),
         );

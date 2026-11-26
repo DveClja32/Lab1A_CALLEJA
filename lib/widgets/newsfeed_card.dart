@@ -16,6 +16,7 @@ class NewsFeedCard extends StatelessWidget {
     required this.date,
     required this.text,
     required this.likes,
+    this.profileAsset,
     this.imageAsset,
     required this.onLike,
   });
@@ -24,6 +25,7 @@ class NewsFeedCard extends StatelessWidget {
   final String date;
   final String text;
   final int likes;
+  final String? profileAsset;
   final String? imageAsset;
   final VoidCallback onLike;
 
@@ -40,27 +42,22 @@ class NewsFeedCard extends StatelessWidget {
             // Avatar, name, and date.
             Row(
               children: [
-                // TODO (Enhancement 2): Use or change the avatar for the
-                // user profile image. Replace the icon below with a
-                // CircleAvatar using an AssetImage or NetworkImage.
                 CircleAvatar(
                   radius: 20.r,
                   backgroundColor: AppColors.lightGrey,
-                  child: const Icon(Icons.person, color: AppColors.grey),
+                  backgroundImage: profileAsset != null
+                      ? AssetImage(profileAsset!)
+                      : null,
+                  child: profileAsset == null
+                      ? const Icon(Icons.person, color: AppColors.grey)
+                      : null,
                 ),
                 SizedBox(width: 10.w),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomText(
-                      text: authorName,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    CustomText(
-                      text: date,
-                      fontSize: 13,
-                      color: AppColors.grey,
-                    ),
+                    CustomText(text: authorName, fontWeight: FontWeight.bold),
+                    CustomText(text: date, fontSize: 13, color: AppColors.grey),
                   ],
                 ),
                 const Spacer(),
