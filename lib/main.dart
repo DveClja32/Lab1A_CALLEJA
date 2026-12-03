@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           scrollBehavior: const _CleanScrollBehavior(),
-          title: 'Facebook',
+          title: 'Calleja Connect',
           theme: ThemeData(
             primaryColor: AppColors.facebookBlue,
             scaffoldBackgroundColor: AppColors.background,
